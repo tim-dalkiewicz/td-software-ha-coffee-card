@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/compare/v0.1.0...v0.1.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* attach the card file before publishing releases ([#12](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/issues/12)) ([c8bd3a1](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/commit/c8bd3a1cc564d54b8e538bab4f9076792acb077d))
+
 ## 0.1.0 (2026-12-06)
 
 
