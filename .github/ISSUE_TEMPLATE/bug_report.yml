@@ -1,0 +1,91 @@
+name: Bug report
+description: Something on the card does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check first that you run the latest card version and
+        reload the browser cache (see *Troubleshooting* in the README).
+        Please keep it short: one problem per issue, only the details that help to reproduce it.
+        **Remove personal data** (names, addresses, tokens) from anything you paste.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Machine was ready
+        2. Tapped the "Café Crema" favorite
+        3. Expected: the machine starts brewing
+        4. Actual: the card shows "Start failed: …"
+    validations:
+      required: true
+
+  - type: input
+    id: card-version
+    attributes:
+      label: Card version
+      description: Shown in HACS, or the release you downloaded.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      description: Settings → About.
+      placeholder: "2025.12.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installation
+    attributes:
+      label: Installation
+      options:
+        - HACS
+        - Manual
+    validations:
+      required: true
+
+  - type: input
+    id: machine
+    attributes:
+      label: Coffee machine
+      description: Brand, model name and model number (E-Nr.), e.g. from the type plate or the Home Connect app.
+      placeholder: "Siemens EQ.9 plus connect, TI957FX1DE/10"
+    validations:
+      required: true
+
+  - type: input
+    id: client
+    attributes:
+      label: Browser or app
+      placeholder: "Home Assistant Companion app 2025.11 on iOS / Firefox 140 on Windows"
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration
+      description: The card's YAML (dashboard → edit card → "Show code editor").
+      render: yaml
+
+  - type: textarea
+    id: entities
+    attributes:
+      label: Entity states
+      description: |
+        If the state or the favorites look wrong: the coffee machine's entities from
+        *Developer tools → States* (state and attributes), e.g. the operation state,
+        power switch, selected/active program and remote start.
+      render: text
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Browser console
+      description: Errors from the browser's developer console (F12), if any.
+      render: text
