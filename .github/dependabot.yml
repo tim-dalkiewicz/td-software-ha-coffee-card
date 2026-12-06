@@ -12,6 +12,9 @@ updates:
       prefix-development: chore
       include: scope
     groups:
+      # vitest and its plugins must always have the same version, majors included.
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
