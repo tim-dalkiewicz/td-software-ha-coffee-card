@@ -1,10 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "last-release-sha": "501ed46eafd2e610bf9ed5e5ea9328cc502ba6c5",
   "packages": {
     ".": {
       "release-type": "node",
       "package-name": "td-software-coffee-card",
       "initial-version": "0.1.0",
+      "include-component-in-tag": false,
+      "draft": true,
+      "force-tag-creation": true,
       "bump-minor-pre-major": true,
       "changelog-sections": [
         {

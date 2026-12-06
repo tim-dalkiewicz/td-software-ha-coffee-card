@@ -1,8 +1,9 @@
 name: Release
 
 # release-please keeps a "chore(main): release x.y.z" pull request with the next version and
-# CHANGELOG.md up to date. Merging it tags the release; this workflow then builds the card
-# and attaches td-software-coffee-card.js, which HACS downloads.
+# CHANGELOG.md up to date. Merging it tags the release and creates it as a draft; this workflow
+# then builds the card, attaches td-software-coffee-card.js (which HACS downloads) and publishes
+# the release. Releases are immutable once published, so the file must be attached before.
 
 on:
   push:
@@ -42,3 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ needs.release-please.outputs.tag_name }}" dist/td-software-coffee-card.js
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${{ needs.release-please.outputs.tag_name }}" --draft=false --latest
