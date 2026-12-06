@@ -23,7 +23,7 @@
     "@vitest/coverage-v8": "^2.1.9",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-lit": "^1.15.0",
+    "eslint-plugin-lit": "^2.3.1",
     "globals": "^15.15.0",
     "happy-dom": "^15.11.7",
     "husky": "^9.1.7",
