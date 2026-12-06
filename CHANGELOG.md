@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/compare/v0.1.1...v0.1.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* explain a rejected power-on as a pending confirmation ([#15](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/issues/15)) ([388f33a](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/commit/388f33a7691385676d24e443ad0f7b88be05f9aa))
+
 ## [0.1.1](https://github.com/tim-dalkiewicz/td-software-ha-coffee-card/compare/v0.1.0...v0.1.1) (2026-12-06)
 
 
