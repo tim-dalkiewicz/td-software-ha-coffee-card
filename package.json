@@ -1,6 +1,6 @@
 {
   "name": "td-software-coffee-card",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Lovelace card for Home Connect coffee machines: status and one-tap favorite drinks",
   "type": "module",
