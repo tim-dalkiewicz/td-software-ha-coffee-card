@@ -257,6 +257,25 @@ describe("coffee card – power", () => {
     expect(toasts[0].detail.message).toContain("PowerState currently not available");
   });
 
+  it("a rejected power-on says the machine may be waiting for a confirmation", async () => {
+    const { el, hass, $ } = await mount(base("inactive", "off"), {}, "de");
+    hass.failNextCall(
+      "Error turning on Kaffeevollautomat: BSH.Common.Setting.PowerState currently not available or writable (SDK.Error.InvalidSettingState)",
+    );
+    $("button.power-on")!.click();
+    await flush(el);
+    expect($(".error")!.textContent).toContain("wartet vermutlich auf eine Bestätigung");
+    expect($(".error")!.textContent).toContain("Milchbehälter kühlen");
+  });
+
+  it("other power-on errors keep the generic message", async () => {
+    const { el, hass, $ } = await mount(base("inactive", "off"));
+    hass.failNextCall("Connection lost");
+    $("button.power-on")!.click();
+    await flush(el);
+    expect($(".error")!.textContent).toBe("Could not switch the machine: Connection lost");
+  });
+
   it("the power-off button turns the machine off", async () => {
     const { el, hass, $ } = await mount(base("ready"));
     $("button.power-off")!.click();

@@ -43,6 +43,8 @@ const en = {
   "error.no_entities": "No Home Connect entities found for this device.",
   "error.start_failed": "Start failed: {message}",
   "error.power_failed": "Could not switch the machine: {message}",
+  "error.power_on_blocked":
+    "The machine cannot be switched on right now. It is probably waiting for a confirmation on the machine or in the Home Connect app (e.g. keep the milk tank cool).",
   "error.stop_failed": "Could not stop: {message}",
   "editor.card.device_id": "Coffee machine",
   "editor.card.name": "Name (optional)",
@@ -113,6 +115,8 @@ const de: Record<StringKey, string> = {
   "error.no_entities": "Für dieses Gerät wurden keine Home-Connect-Entitäten gefunden.",
   "error.start_failed": "Start fehlgeschlagen: {message}",
   "error.power_failed": "Maschine konnte nicht geschaltet werden: {message}",
+  "error.power_on_blocked":
+    "Die Maschine lässt sich gerade nicht einschalten. Sie wartet vermutlich auf eine Bestätigung an der Maschine oder in der Home Connect App (z. B. Milchbehälter kühlen).",
   "error.stop_failed": "Stoppen fehlgeschlagen: {message}",
   "editor.card.device_id": "Kaffeemaschine",
   "editor.card.name": "Name (optional)",
