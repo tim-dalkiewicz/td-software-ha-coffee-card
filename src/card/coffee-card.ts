@@ -20,12 +20,21 @@ import type { CardConfig, FavoriteConfig } from "../types/config";
 import type { HomeAssistant } from "../types/home-assistant";
 import { cardStyles } from "./coffee-card.styles";
 
+/**
+ * The machine refuses to switch on while it waits for a confirmation that Home Connect does not
+ * report (e.g. "keep the milk tank cool" after switching off), so this error is the only hint.
+ */
+const POWER_STATE_NOT_WRITABLE = /InvalidSettingState|PowerState currently not available/;
+
 /** Home Assistant rejects service calls with plain objects as well as Errors. */
 function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   if (typeof error === "object" && error && "message" in error) return String(error.message);
   return String(error);
 }
+
+/** Text key for a failed service call, fixed or chosen by Home Assistant's error message. */
+type FailureText = StringKey | ((message: string) => StringKey);
 
 @customElement(CARD_TAG)
 export class CoffeeCard extends LitElement {
@@ -275,7 +284,9 @@ export class CoffeeCard extends LitElement {
   }
 
   private _powerOn(): Promise<void> {
-    return this._callEntityService("power", "switch", "turn_on", "error.power_failed");
+    return this._callEntityService("power", "switch", "turn_on", (message) =>
+      POWER_STATE_NOT_WRITABLE.test(message) ? "error.power_on_blocked" : "error.power_failed",
+    );
   }
 
   private _powerOff(): Promise<void> {
@@ -290,23 +301,25 @@ export class CoffeeCard extends LitElement {
     role: "power" | "stop_program",
     domain: string,
     service: string,
-    failureKey: StringKey,
+    failure: FailureText,
   ): Promise<void> {
     const entityId = this._entities?.roles[role];
     if (!entityId) return;
     await this._callService(
       () => this.hass!.callService(domain, service, { entity_id: entityId }),
-      failureKey,
+      failure,
     );
   }
 
   /** Runs a service call; a failure is shown in the card and as a Home Assistant toast. */
-  private async _callService(call: () => Promise<unknown>, failureKey: StringKey): Promise<void> {
+  private async _callService(call: () => Promise<unknown>, failure: FailureText): Promise<void> {
     this._error = undefined;
     try {
       await call();
     } catch (error) {
-      const message = this._t(failureKey, { message: errorMessage(error) });
+      const reason = errorMessage(error);
+      const key = typeof failure === "function" ? failure(reason) : failure;
+      const message = this._t(key, { message: reason });
       this._error = message;
       this.dispatchEvent(
         new CustomEvent("hass-notification", {
