@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an idea or improvement for the card.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation or problem, not only the solution.
+      placeholder: "I often brew two cups in a row and have to tap the favorite twice …"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: How could the card help?
+      description: Your idea of how it could work or look.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds you use today or other solutions you considered.
+
+  - type: input
+    id: machine
+    attributes:
+      label: Coffee machine
+      description: Brand and model, in case the idea depends on the machine's features.
+      placeholder: "Siemens EQ.9 plus connect, TI957FX1DE/10"

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TD - Coffee Card – Demo</title>
+    <style>
+      :root {
+        --primary-color: #03a9f4;
+        --text-primary-color: #ffffff;
+        --primary-text-color: #212121;
+        --secondary-text-color: #727272;
+        --secondary-background-color: #eef1f4;
+        --card-background-color: #ffffff;
+        --divider-color: #e0e0e0;
+        --warning-color: #e08a00;
+        --error-color: #db4437;
+        --success-color: #43a047;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f5f6f8;
+        font-family:
+          Roboto,
+          -apple-system,
+          "Segoe UI",
+          Helvetica,
+          Arial,
+          sans-serif;
+        color: var(--primary-text-color);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 340px);
+        gap: 20px;
+        align-items: start;
+      }
+      .caption {
+        font-size: 13px;
+        color: var(--secondary-text-color);
+        margin: 0 0 6px 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div>
+        <p class="caption">Bereit – ein Tipp startet das Getränk</p>
+        <div id="ready"></div>
+      </div>
+      <div>
+        <p class="caption">Getränk läuft</p>
+        <div id="running"></div>
+      </div>
+      <div>
+        <p class="caption">Maschine aus</p>
+        <div id="off"></div>
+      </div>
+    </div>
+    <script>
+      // Minimal stand-ins for Home Assistant's own elements (demo only).
+      const ICONS = {
+        "mdi:coffee-maker": "☕",
+        "mdi:coffee": "☕",
+        "mdi:coffee-outline": "☕",
+        "mdi:cup": "🥛",
+        "mdi:alert-outline": "⚠️",
+        "mdi:power": "⏻",
+        "mdi:glass-mug-variant": "🥛",
+      };
+      customElements.define(
+        "ha-icon",
+        class extends HTMLElement {
+          connectedCallback() {
+            this.textContent = ICONS[this.getAttribute("icon")] ?? "☕";
+            this.style.fontSize = "20px";
+            this.style.lineHeight = "1";
+          }
+        },
+      );
+      customElements.define(
+        "ha-card",
+        class extends HTMLElement {
+          connectedCallback() {
+            Object.assign(this.style, {
+              display: "block",
+              background: "var(--card-background-color)",
+              borderRadius: "12px",
+              boxShadow: "0 2px 6px rgba(0,0,0,.08)",
+              border: "1px solid var(--divider-color)",
+            });
+          }
+        },
+      );
+    </script>
+    <script type="module">
+      import "../dist/td-software-coffee-card.js";
+
+      const P = "consumer_products_coffee_maker_program_";
+      const LABELS = {
+        [P + "beverage_coffee"]: "Caffè Crema",
+        [P + "beverage_espresso"]: "Espresso",
+        [P + "beverage_cappuccino"]: "Cappuccino",
+        [P + "beverage_latte_macchiato"]: "Latte Macchiato",
+      };
+      function hass(entities) {
+        const states = {},
+          reg = {};
+        for (const [id, tk, state, attributes = {}] of entities) {
+          states[id] = { entity_id: id, state, attributes };
+          reg[id] = {
+            entity_id: id,
+            translation_key: tk,
+            device_id: "dev1",
+            platform: "home_connect",
+          };
+        }
+        return {
+          states,
+          entities: reg,
+          devices: { dev1: { id: "dev1", name: "Siemens EQ.9" } },
+          locale: { language: "de" },
+          localize: (k) => LABELS[k.split(".").pop()] ?? "",
+          loadBackendTranslation: async () => {},
+          callService: async () => {},
+        };
+      }
+      const favorites = [
+        { name: "Café Crema", program: P + "beverage_coffee", icon: "mdi:coffee" },
+        { name: "Espresso", program: P + "beverage_espresso", icon: "mdi:coffee-outline" },
+        { name: "Cappuccino", program: P + "beverage_cappuccino", icon: "mdi:coffee" },
+        {
+          name: "Latte Macchiato",
+          program: P + "beverage_latte_macchiato",
+          icon: "mdi:glass-mug-variant",
+        },
+      ];
+      const common = [
+        ["switch.power", "power", "on"],
+        ["button.stop", "stop_program", "unknown"],
+      ];
+      const scenes = {
+        ready: [
+          ["sensor.op", "operation_state", "ready"],
+          ...common,
+          ["sensor.descale", "descaling_in_10_cups", "present"],
+        ],
+        running: [
+          ["sensor.op", "operation_state", "run"],
+          ...common,
+          ["select.active", "active_program", P + "beverage_cappuccino"],
+          ["sensor.progress", "program_progress", "60"],
+        ],
+        off: [
+          ["sensor.op", "operation_state", "inactive"],
+          ["switch.power", "power", "off"],
+        ],
+      };
+      for (const [id, entities] of Object.entries(scenes)) {
+        const el = document.createElement("td-software-coffee-card");
+        el.setConfig({
+          type: "custom:td-software-coffee-card",
+          device_id: "dev1",
+          name: "Kaffeemaschine",
+          favorites,
+        });
+        el.hass = hass(entities);
+        document.getElementById(id).appendChild(el);
+      }
+    </script>
+  </body>
+</html>
