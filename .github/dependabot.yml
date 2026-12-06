@@ -15,6 +15,17 @@ updates:
       # vitest and its plugins must always have the same version, majors included.
       vitest:
         patterns: ["vitest", "@vitest/*"]
+      # ESLint, its plugins and configs depend on each other's versions, majors included.
+      lint:
+        patterns:
+          [
+            "eslint",
+            "@eslint/*",
+            "eslint-plugin-*",
+            "eslint-config-*",
+            "typescript-eslint",
+            "globals",
+          ]
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
